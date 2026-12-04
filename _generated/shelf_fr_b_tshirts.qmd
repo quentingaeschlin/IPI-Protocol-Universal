@@ -1,0 +1,4 @@
+| Product Name | IPI | Net (HT) | Shelf price, France | Shelf price, fictive B |
+| :--- | :--- | :--- | :--- | :--- |
+| Circular-Local T-Shirt | 72.36 | €18.04 | €19.84 (10 %) | €19.30 (7 %) |
+| Linear-Global T-Shirt | 138.76 | €18.04 | €24.35 (35 %) | €24.35 (35 %) |

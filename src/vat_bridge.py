@@ -12,11 +12,13 @@ class VATBridge:
         Initializes the bridge with a list of fiscal brackets.
         Each bin must contain a 'threshold' (IPI limit) and a 'rate' (VAT decimal).
         """
-        # Default Protocol Bins (Internal Reference)
+        # Without bins: a four-bin fallback on France's four current rates, for tests and quick use only; it is no
+        # state's IPI bins. A real run passes a state's ladder and solved thresholds (data/state_*.json, src/neutral.py).
         self.bins = bins or [
-            {"threshold": 80.0, "rate": 0.05},    # Sustainable / Circular
-            {"threshold": 120.0, "rate": 0.20},   # Standard / Neutral
-            {"threshold": float('inf'), "rate": 0.30} # Linear / High-Pollution
+            {"threshold": 60.0, "rate": 0.021},
+            {"threshold": 90.0, "rate": 0.055},
+            {"threshold": 110.0, "rate": 0.10},
+            {"threshold": 200.0, "rate": 0.20},
         ]
         # Sort once during initialization for performance
         self.bins.sort(key=lambda x: x["threshold"])

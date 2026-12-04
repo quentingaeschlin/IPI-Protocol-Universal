@@ -1,0 +1,66 @@
+{
+  "provenance": {
+    "title": "The IPI Protocol's own parameters",
+    "sources": [
+      "The IPI Protocol: the score's bounded scale, the VAT ceiling, the trimmed mean, the penalty ladders",
+      "The IPI Protocol since its first version (1 March 2026): the certification cycle",
+      "Commission Recommendation (EU) 2021/2279, Annex I (the PEF method): the data quality rating and its five levels (4.6.5, Table 22), one DQR per study (4.6.8), and every impact category applied without exclusion (3.2.3)"
+    ],
+    "mockup": null,
+    "date": "2026-12-01",
+    "checksum": "0d5f06e9df464436f283db0e41a7b3ee6d26cd08cb39faff9f774d964aa584e9"
+  },
+  "parameters": {
+    "scale_top": {
+      "value": 200.0,
+      "unit": "score",
+      "meaning": "The top of the score's scale, approached and never reached; a product at its cohort's mean scores half of it",
+      "implemented_by": [
+        "src/scoring.py:SCALE_TOP",
+        "src/neutral.py:TOP"
+      ]
+    },
+    "dqr_excellent": {
+      "value": 1.0,
+      "unit": "factor",
+      "meaning": "The penalty factor for data of the PEF's excellent level (DQR up to 1.5), the same in every state; the other factors are each state's, on the penalty ladder of its state file",
+      "implemented_by": [
+        "src/penalty.py:EXCELLENT"
+      ]
+    },
+    "trim_share": {
+      "value": 0.2,
+      "unit": "share",
+      "meaning": "The share of a cohort's highest impacts left out of its mean",
+      "implemented_by": [
+        "src/scoring.py:TRIM_SHARE"
+      ]
+    },
+    "trim_min": {
+      "value": 20,
+      "unit": "products",
+      "meaning": "The fewest eligible products for which the mean is trimmed",
+      "implemented_by": [
+        "src/scoring.py:TRIM_MIN"
+      ]
+    },
+    "certification_validity": {
+      "value": 12,
+      "unit": "months",
+      "meaning": "How long a verified IPI certification is valid before the product pays the state's non-declaration rate",
+      "implemented_by": null
+    },
+    "expiry_warning": {
+      "value": 30,
+      "unit": "days",
+      "meaning": "How long before expiry the Digital Product Passport warns the manufacturer",
+      "implemented_by": null
+    },
+    "vat_ceiling": {
+      "value": 1.0,
+      "unit": "rate",
+      "meaning": "The highest VAT rate the Protocol recommends; above it, an excise-style IPI surcharge outside VAT",
+      "implemented_by": null
+    }
+  }
+}

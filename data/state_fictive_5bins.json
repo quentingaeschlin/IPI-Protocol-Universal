@@ -1,0 +1,58 @@
+{
+  "provenance": {
+    "title": "Fictive state A: five VAT rates mapped to IPI bins",
+    "sources": [
+      "None: a fictive state",
+      "Commission Recommendation (EU) 2021/2279, Annex I (the PEF method): the data quality rating and its five levels (4.6.5, Table 22), one DQR per study (4.6.8), and every impact category applied without exclusion (3.2.3)"
+    ],
+    "mockup": "A fictive state: no country has these rates. CMO is a 10 % nominal on every product; FMO maps five IPI bins to the five rates. The thresholds are solved per cohort for revenue neutrality by tools/benchmark.py. The penalty ladder and the non-declaration rate are this repository's projections, no state has them: a study above DQR 3.0, a gap or no declaration pays the non-declaration rate. The VAT rates used here are for illustration purposes only.",
+    "date": "2026-12-01",
+    "checksum": "137b30f68838b6fd628988595852e30133c7ff38abda49d600e7b74696e270b1"
+  },
+  "state_name": "Fictive state A, 5 bins",
+  "strategy": "A fictive state with five rates around a 10 % nominal, from a zero rate for the best products to 25 % for the worst",
+  "nominal_rate": 0.1,
+  "rates": [
+    0.0,
+    0.05,
+    0.1,
+    0.18,
+    0.25
+  ],
+  "design_thresholds": [
+    60.0,
+    100.0,
+    130.0,
+    165.0,
+    200.0
+  ],
+  "thresholds": {
+    "C14.14.30": [
+      59.6,
+      99.3,
+      129.0,
+      163.8,
+      200.0
+    ],
+    "C27.20.23": [
+      59.7,
+      99.5,
+      129.3,
+      164.2,
+      200.0
+    ],
+    "C32.12.11": [
+      58.8,
+      98.0,
+      127.3,
+      161.6,
+      200.0
+    ]
+  },
+  "computed_by": "tools/benchmark.py",
+  "penalty_ladder": {
+    "very_good": 1.1,
+    "good": 1.2
+  },
+  "non_declaration_rate": 0.32
+}

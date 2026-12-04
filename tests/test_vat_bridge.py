@@ -1,4 +1,3 @@
-import pytest
 from src.vat_bridge import VATBridge
 
 def test_vat_bin_assignment():
@@ -27,8 +26,8 @@ def test_default_bins_if_none_provided():
     if no specific bins are defined by the user.
     """
     bridge = VATBridge()
-    # Default Sustainable bin is < 80 at 5%
-    assert bridge.get_vat_by_bin(50) == 0.05
+    # Without bins the bridge applies its four-bin fallback: up to 60 is the 2.1 % rate.
+    assert bridge.get_vat_by_bin(50) == 0.021
 
 def test_final_price_calculation_with_bins():
     """
@@ -36,6 +35,6 @@ def test_final_price_calculation_with_bins():
     VAT bin for a high-performing product.
     """
     bridge = VATBridge()
-    # Price 100, IPI 70 -> Falls in < 80 bin (5% VAT)
+    # Price 100, IPI 70 -> France's 60..90 segment, 5.5 % VAT
     final_price = bridge.get_final_price(price_ht=100.0, ipi_score=70.0)
-    assert final_price == 105.0
+    assert final_price == 105.5

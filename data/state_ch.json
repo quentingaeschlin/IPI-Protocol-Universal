@@ -1,0 +1,58 @@
+{
+  "provenance": {
+    "title": "Switzerland: VAT rates mapped to IPI bins",
+    "sources": [
+      "Federal Act on Value Added Tax (MWSTG, SR 641.20), art. 25: 8.1 % standard, 3.8 % accommodation and 2.6 % reduced, in force since 1 January 2024",
+      "Commission Recommendation (EU) 2021/2279, Annex I (the PEF method): the data quality rating and its five levels (4.6.5, Table 22), one DQR per study (4.6.8), and every impact category applied without exclusion (3.2.3)"
+    ],
+    "mockup": "CMO is today's law: every product of a category pays its nominal rate, here 8.1 %. FMO maps IPI bins to VAT values; the 12 % and 20 % rates are projected, no state has them today. The thresholds are solved per cohort for revenue neutrality by tools/benchmark.py. The penalty ladder and the non-declaration rate are this repository's projections, no state has them: a study above DQR 3.0, a gap or no declaration pays the non-declaration rate. The VAT rates used here are for illustration purposes only.",
+    "date": "2026-12-01",
+    "checksum": "f005d589c40e86323ee1a8dbc92ee6e681153cc084d8662e0def05a16e4fd569"
+  },
+  "state_name": "Switzerland",
+  "strategy": "FMO: Switzerland's three VAT rates (MWSTG, since 1 January 2024) kept as IPI bins, plus two projected rates above the 8.1 % nominal",
+  "nominal_rate": 0.081,
+  "rates": [
+    0.026,
+    0.038,
+    0.081,
+    0.12,
+    0.2
+  ],
+  "design_thresholds": [
+    60.0,
+    100.0,
+    125.0,
+    160.0,
+    200.0
+  ],
+  "thresholds": {
+    "C14.14.30": [
+      56.2,
+      93.7,
+      117.2,
+      150.0,
+      200.0
+    ],
+    "C27.20.23": [
+      57.6,
+      96.0,
+      120.0,
+      153.7,
+      200.0
+    ],
+    "C32.12.11": [
+      57.4,
+      95.7,
+      119.7,
+      153.2,
+      200.0
+    ]
+  },
+  "computed_by": "tools/benchmark.py",
+  "penalty_ladder": {
+    "very_good": 1.1,
+    "good": 1.2
+  },
+  "non_declaration_rate": 0.33
+}

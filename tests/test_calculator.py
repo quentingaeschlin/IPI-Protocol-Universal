@@ -1,52 +1,28 @@
-import re
+"""The IPI's constants, and the scoring behaviour the old calculator promised, now through src.scoring."""
 import pytest
+
 from src.ipi_calculator import IPICalculator
+from src.scoring import bounded_score, weighted_impact
 
-def test_neutral_product_returns_100():
-    """
-    A product whose impacts match the reference benchmarks 
-    per functional unitmust return an IPI of 100.
-    """
-    calc = IPICalculator()
-    # Impacts scaled to 1.0 per unit
-    impacts = {cat: 1.0 for cat in calc.WEIGHTING_FACTORS.keys()}
-    
-    # We define 1.0 functional unit(e.g., 1 wear or 1 carat)
-    assert calc.calculate(impacts, functional_unit=1.0, rp_benchmark=1.0) == pytest.approx(100.0, rel=2e-3)
 
-def test_durability_impact_on_score():
-    """
-    Increasing functional unit (durability) must mechanically 
-    lower the IPI score for the same total impact.
-    """
-    calc = IPICalculator()
-    impacts = {cat: 1.0 for cat in calc.WEIGHTING_FACTORS.keys()}
-    
-    # Product with 1 functional_unit vs Product with 2 functional_unit
-    score_low_durability = calc.calculate(impacts, functional_unit=1.0, rp_benchmark=1.0)
-    score_high_durability = calc.calculate(impacts, functional_unit=2.0, rp_benchmark=1.0)
-    
-    # The score should be exactly half (50 vs 100)
-    assert score_high_durability == pytest.approx(score_low_durability / 2, abs = 0.01)
+def all_ones():
+    return {cat: 1.0 for cat in IPICalculator.WEIGHTING_FACTORS}
 
-def test_dqr_penalty_application():
-    """
-    Using secondary data must apply the +20% penalty on the 
-    functional-unitnormalized score.
-    """
-    calc = IPICalculator()
-    impacts = {cat: 1.0 for cat in calc.WEIGHTING_FACTORS.keys()}
-    
-    score_primary = calc.calculate(impacts, functional_unit=1.0, rp_benchmark=1.0, dqr="primary")
-    score_secondary = calc.calculate(impacts, functional_unit=1.0, rp_benchmark=1.0, dqr="secondary")
-    
-    assert score_secondary == pytest.approx(score_primary * 1.2)
 
-def test_invalid_functional_unit_raises_error():
-    """
-    The engine must reject zero or negative functional unit.
-    """
-    calc = IPICalculator()
-    impacts = {"climate_change": 10.0}
-    with pytest.raises(ValueError, match=re.escape("Functional unit (durability/quantity) must be greater than zero.")):
-        calc.calculate(impacts, functional_unit=0, rp_benchmark=1.0)
+def test_the_sixteen_jrc_weights_sum_to_one_hundred_within_rounding():
+    assert len(IPICalculator.WEIGHTING_FACTORS) == 16
+    assert sum(IPICalculator.WEIGHTING_FACTORS.values()) == pytest.approx(100.0, abs=0.2)
+
+
+def test_a_product_at_its_category_mean_scores_100():
+    impact = weighted_impact(all_ones(), 1.0)
+    assert bounded_score(impact, impact) == 100.0
+
+
+def test_durability_lowers_the_impact_in_proportion():
+    assert weighted_impact(all_ones(), 2.0) == pytest.approx(weighted_impact(all_ones(), 1.0) / 2)
+
+
+def test_a_functional_unit_of_zero_is_refused():
+    with pytest.raises(ValueError, match="above 0"):
+        weighted_impact({"climate_change": 10.0}, 0)

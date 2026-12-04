@@ -1,0 +1,27 @@
+- **The top of the score's scale, approached and never reached; a product at its cohort's mean scores half of it**\
+  `scale_top` = 200\
+  Implemented by `src/scoring.py:SCALE_TOP`, `src/neutral.py:TOP`.
+
+- **The penalty factor for data of the PEF's excellent level (DQR up to 1.5), the same in every state; the other factors are each state's, on the penalty ladder of its state file**\
+  `dqr_excellent` = 1.0\
+  Implemented by `src/penalty.py:EXCELLENT`.
+
+- **The share of a cohort's highest impacts left out of its mean**\
+  `trim_share` = 20 %\
+  Implemented by `src/scoring.py:TRIM_SHARE`.
+
+- **The fewest eligible products for which the mean is trimmed**\
+  `trim_min` = 20 products\
+  Implemented by `src/scoring.py:TRIM_MIN`.
+
+- **How long a verified IPI certification is valid before the product pays the state's non-declaration rate**\
+  `certification_validity` = 12 months\
+  **Not implemented.**
+
+- **How long before expiry the Digital Product Passport warns the manufacturer**\
+  `expiry_warning` = 30 days\
+  **Not implemented.**
+
+- **The highest VAT rate the Protocol recommends; above it, an excise-style IPI surcharge outside VAT**\
+  `vat_ceiling` = 100 %\
+  **Not implemented.**

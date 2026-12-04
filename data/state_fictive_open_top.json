@@ -1,0 +1,62 @@
+{
+  "provenance": {
+    "title": "Fictive state C: state A with an open top tier",
+    "sources": [
+      "None: a fictive state",
+      "Commission Recommendation (EU) 2021/2279, Annex I (the PEF method): the data quality rating and its five levels (4.6.5, Table 22), one DQR per study (4.6.8), and every impact category applied without exclusion (3.2.3)"
+    ],
+    "mockup": "A fictive state: no country has these rates. It copies fictive state A (a 10 % nominal, five rates from 0 to 25 %) and opens the top tier: the 25 % rate applies at the top bin's lower bound and rises 10 points for each doubling of the product's impact multiple, never above 95 %. The thresholds are solved per cohort for revenue neutrality by tools/benchmark.py. The penalty ladder and the non-declaration rate are this repository's projections, no state has them: a study above DQR 3.0, a gap or no declaration pays the non-declaration rate. The VAT rates used here are for illustration purposes only.",
+    "date": "2026-12-01",
+    "checksum": "a6280b6212dd07c74d2eb66212a0738a532b08c0b5dde52850a700f007854046"
+  },
+  "state_name": "Fictive state C, open top",
+  "strategy": "Fictive state A's ladder with an open top tier: above the top bin's lower bound the rate rises 10 VAT points per doubling of the impact, up to 95 %",
+  "nominal_rate": 0.1,
+  "rates": [
+    0.0,
+    0.05,
+    0.1,
+    0.18,
+    0.25
+  ],
+  "open_top": {
+    "step_per_doubling": 0.1,
+    "ceiling": 0.95
+  },
+  "design_thresholds": [
+    60.0,
+    100.0,
+    130.0,
+    165.0,
+    200.0
+  ],
+  "thresholds": {
+    "C14.14.30": [
+      59.6,
+      99.3,
+      129.1,
+      163.8,
+      200.0
+    ],
+    "C27.20.23": [
+      59.7,
+      99.5,
+      129.4,
+      164.2,
+      200.0
+    ],
+    "C32.12.11": [
+      59.2,
+      98.7,
+      128.3,
+      162.8,
+      200.0
+    ]
+  },
+  "computed_by": "tools/benchmark.py",
+  "penalty_ladder": {
+    "very_good": 1.1,
+    "good": 1.2
+  },
+  "non_declaration_rate": 1.0
+}

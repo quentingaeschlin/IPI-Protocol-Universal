@@ -15,3 +15,8 @@ __pycache__/
 dist/
 build/
 *.egg-info/
+/.quarto/
+**/*.quarto_ipynb
+/IPI-dossier.pdf
+/_output/
+/_build.yml

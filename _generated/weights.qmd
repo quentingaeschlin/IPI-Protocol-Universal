@@ -1,0 +1,9 @@
+| Impact Category | Weight (%) | Unit |
+| :--- | :--- | :--- |
+| **Climate Change** | 21.06 | kg CO2 eq |
+| **Fine Particulate Matter** | 8.96 | disease incidence |
+| **Water Use** | 8.51 | m3 world eq |
+| **Land Use** | 7.94 | pt (dimensionless) |
+| **Resource Depletion (Minerals)** | 7.55 | kg Sb eq |
+| **Acidification** | 6.20 | mol H+ eq |
+| *Other 10 categories...* | *39.78* | - |

@@ -1,0 +1,22 @@
+# Sources and data {#sec-sources}
+
+Every figure in this dossier is computed from the data files below, by the code at version {{< var version >}}. Each file says where its figures come from, what in it is a mock-up, and the day its content last changed; the checksum identifies that content. The full mock-up statements are in each file's `provenance`.
+
+{{< include /_generated/sources.qmd >}}
+
+## Trade law {#sec-sources-trade}
+
+The sources behind @sec-limits-trade, each read for this paper:
+
+- **EC – Asbestos**, Report of the Appellate Body, `WT/DS135/AB/R`: [wto.org](https://www.wto.org/English/Tratop_E/dispu_e/135abr_e.pdf).
+- **US – Shrimp** and the general exceptions of Article XX, as summarised in the WTO's Repertory of Appellate Body Reports: [wto.org](https://www.wto.org/english/Tratop_e/dispu_e/repertory_e/g3_e.htm).
+- **US – Tuna II (Mexico)**, `WT/DS381`, as summarised by the American Society of International Law, *Insights*: [asil.org](https://asil.org/node/49).
+- **Holzer, Espa and Cottier**, legal opinion on a CO2 border adjustment mechanism for Switzerland, Annex I on the EU's mechanism and WTO law, [30 November 2022]{.cited}, for the Federal Office for the Environment: [bafu.admin.ch](https://www.bafu.admin.ch/dam/bafu/en/dokumente/klima/rechtsgutachten/rechtsgutachten-zur-einfuehrung-eines-co2-grenzausgleichsmechanismus-in-der-schweiz-annex-i.pdf.download.pdf/CBAM_Gutachten_Annex_I_30.11.22.pdf).
+- **Canton of Vaud**, annual tax on cars and light vehicles: [vd.ch](https://www.vd.ch/mobilite/automobile-et-navigation/vehicules/taxe-sur-les-vehicules-automobiles-et-les-remorques/voitures-et-les-vehicules-legers-jusqua-3500-kg).
+- **France**, tax on the CO2 emissions of passenger cars (malus CO2), Service Public: [justice.fr](https://www.justice.fr/fiche/taxe-emissions-co2-vehicules-tourisme-malus-co2).
+
+## The Protocol's parameters {#sec-sources-parameters}
+
+The parameters the Protocol itself sets, from `data/protocol_parameters.json`. Each names the code that implements it; the build stops if the code holds a different value. A parameter marked **Not implemented** is part of the proposal and not yet in the code.
+
+{{< include /_generated/parameters.qmd >}}

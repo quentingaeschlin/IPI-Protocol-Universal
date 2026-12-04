@@ -1,0 +1,61 @@
+# The diamond case {#sec-mining}
+
+This annex details two diamonds, one from a solar-powered mine in Botswana and one from a coal-powered operation, in a hand-written cohort of {{< var cohort_size >}} with no PEFCR behind it, and their prices under the states. It supports @sec-wp-cases. No PEFCR exists for diamonds: the six impact categories the products declare are this case's own choice, so the other ten are not covered.
+
+## The context {#sec-mining-context}
+
+Debswana, the diamond producer owned jointly by De Beers and the government of Botswana, [began using solar power at its mines in 2023 and has pledged to be carbon neutral by 2030 (IDEX Online, 20 November 2023)]{.cited}. Today a diamond from such a mine pays the same VAT rate as one extracted with coal-based energy elsewhere. The Botswana stone below is a hand-written product in the spirit of that effort; its figures are not Debswana's.
+
+## The two diamonds {#sec-mining-differential}
+
+The IPI scores each producer on its own declared impacts, not on an industry or country average. Both scores are in the results (@sec-mining-results).
+
+### The Botswana stone: solar power, recycled water {#sec-mining-scenario-a}
+
+* **Energy mix:** [70% solar / 30% grid]{.illustrative}.
+* **Water:** [90% recycling rate]{.illustrative}, primary data.
+* **Logistics:** rail and sea.
+* **Impact:** per carat, {{< var botswana_multiple >}} of the cohort mean.
+
+### The coal-powered stone {#sec-mining-scenario-b}
+
+* **Energy mix:** [100% coal-fired grid]{.illustrative}.
+* **Water:** open loop, secondary data.
+* **Logistics:** air freight.
+* **Impact:** per carat, {{< var coal_multiple >}} times the cohort mean, declared with industry-average data of {{< var coal_band >}} quality (DQR {{< var coal_dqr >}}), which France prices at ×{{< var fr_penalty_good >}}. Its impact is {{< var coal_vs_botswana >}} times the Botswana stone's; the bounded scale reads the gap as a smaller difference of score (@sec-core-model).
+
+## Prices under each state {#sec-mining-fiscal-impact}
+
+### Results for product category C32.12.11, worked precious stones {#sec-mining-results}
+
+The cohort mean is the mean of a cohort of {{< var cohort_size >}}: these two products plus the {{< var synthetic_count >}} synthetic stones of `data/case_study_c32-12-11_synthetic.json`. No PEFCR publishes a representative diamond, so the synthetic centre is the mean of the two hand-written products, and the scores are provisional. The whole cohort is a mock-up.
+
+{{< include /_generated/case_stone.qmd >}}
+
+Prices are in EUR in every column, Switzerland's included, so the states compare on one scale.
+
+**For the shopper.** The two stones cost the same before VAT, {{< var stone_median >}} per carat, the median of the cohort, and sell at the same price today. Under France's IPI bins (its four rates plus two projected above the nominal), the Botswana stone would sell {{< var stone_fr_saving >}} per carat cheaper at the till, and would stay the cheaper one up to a pre-VAT price {{< var stone_fr_break_even >}} above the other's (@sec-neutral-break-even). A producer's investment in cleaner energy and water would then show in its price.
+
+**For the state.** The thresholds are solved for neutrality on this cohort (@sec-neutral). With the mock-up sales volumes, France collects {{< var fr_C32_12_11_fmo >}} by IPI bin against {{< var fr_C32_12_11_cmo >}} at today's rates ({{< var fr_C32_12_11_gap >}}); Switzerland is within {{< var ch_C32_12_11_gap >}}.
+
+![Where the {{< var cohort_size >}} stones of the cohort sit on each state's VAT ladder: impact multiple (log scale) against the VAT rate paid; colour is the IPI bin, size is turnover.](/figures/ladder_C32_12_11.svg){fig-alt="Five panels, one per state (France, Switzerland, fictive states A, B and C). In each, the state's VAT ladder rises as a step line from left to right, and every diamond of the cohort is a dot on it: the cleaner products, to the left, pay the lower rates in blue; the products around the cohort's 100 pay the nominal rate in grey; the dirtier products, to the right, pay the higher rates in orange. In fictive state C the top step becomes a rising line."}
+
+![Where the receipts move, by IPI bin: receipts by IPI bin minus receipts at today's rates, for the stones in each bin; the bars of a panel sum to the state's gap to neutrality.](/figures/receipts_C32_12_11.svg){fig-alt="Five panels, one per state. In each, one bar per IPI bin of the diamond cohort: the bins below the nominal rate lose receipts (blue bars below zero), the bins above it gain them (orange bars above zero), and the two sides cancel, so the gap to neutrality written on each panel is within a fraction of a percent."}
+
+## Along the supply chain {#sec-mining-chain}
+
+VAT is charged at every sale along the chain, not only at the retail counter: when a rough stone is sold to a cutter, a cut stone to a jeweller, and a ring to a shopper. Each business pays VAT on what it buys and deducts it from the VAT it charges, so the rate on a stone it buys changes its cash flow, not its costs; what the state collects in the end is the ring's rate on the ring's price. The pull reaches the chain through the score instead. The stone's footprint is part of the ring's, so a jeweller that buys the cleaner stone lowers the ring's score and its rung, and sells it for less at the till. Every buyer along the chain has a reason to ask for the cleaner stone.
+
+The score must also survive the chain. Stones are cut and polished in a few hubs, such as Surat and Antwerp, often traded in mixed parcels, and then set: a ring belongs to another product category than a loose stone. Keeping a stone's score through cutting and setting needs each step recorded, which is what the ledger proposed in @sec-ebsi-inheritance would do. Without it, a solar-mined stone could be swapped or diluted in transit.
+
+## Producers abroad and the border {#sec-mining-border}
+
+The IPI is not a border measure and does not answer the [EU Carbon Border Adjustment Mechanism (CBAM)](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en). CBAM charges importers of certain goods for the carbon embedded in them; the IPI is an internal VAT rate that applies the same way to an imported and a domestic stone at the same score. What it offers a producer abroad is narrower:
+
+1. **Scored on its own data.** A producer that declares verified primary data (the Protocol proposes recording it on [EBSI](https://ebsi.eu)) is scored on what it does, not on a country average.
+2. **No origin penalty.** A clean producer abroad gets the same lower rate as a domestic producer at the same score; an inefficient domestic producer gets the same higher one.
+3. **Demand for the cleaner product.** A lower VAT rate in export markets would raise demand for the cleaner stone. Whether that reaches the producing country's economy is an expectation, not a result of this case.
+
+Whether a VAT rate that differs by how a product is made is compatible with WTO rules on like products is not settled; what the case law allows, and what it asks of the design, is in @sec-limits-trade.
+
+The commands that produce these tables and charts are in @sec-reproduce.

@@ -1,0 +1,30 @@
+# The dossier (#27). `quarto render` checks the figures and claims (tools/results.py --check), writes every
+# document's .md from its .qmd for GitHub, and the print dossier, IPI-dossier.pdf, in the house style.
+# After a change to the code or the data: python3 tools/dossier.py, which regenerates everything, then renders (#32).
+quarto-required: ">=1.10.18"
+project:
+  type: default
+  pre-render:
+    - python3 tools/build_info.py
+    - python3 tools/results.py --check
+    - python3 tools/crossref.py --check
+  post-render: python3 tools/postrender.py
+  render:
+    - whitepaper.qmd
+    - GLOSSARY.qmd
+    - annex/b-score.qmd
+    - annex/c-cohorts.qmd
+    - annex/d-vat.qmd
+    - annex/h-infrastructure.qmd
+    - annex/e-textile.qmd
+    - annex/f-battery.qmd
+    - annex/g-mining.qmd
+    - annex/i-limitations.qmd
+    - annex/j-sources.qmd
+    - annex/k-reproduce.qmd
+    - dossier.qmd
+
+format:
+  gfm:
+    wrap: none
+    from: markdown-smart

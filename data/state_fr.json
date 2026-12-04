@@ -1,0 +1,63 @@
+{
+  "provenance": {
+    "title": "France: VAT rates mapped to IPI bins",
+    "sources": [
+      "Code général des impôts, art. 278 (20 %), art. 278-0 bis (5.5 %), art. 279 (10 %) and art. 281 quater (2.1 %): the rates in force in 2026",
+      "Commission Recommendation (EU) 2021/2279, Annex I (the PEF method): the data quality rating and its five levels (4.6.5, Table 22), one DQR per study (4.6.8), and every impact category applied without exclusion (3.2.3)"
+    ],
+    "mockup": "CMO is today's law: every product of a category pays its nominal rate, here 20 %. FMO maps IPI bins to VAT values; the 25 % and 35 % rates are projected, no state has them today. The thresholds are solved per cohort for revenue neutrality by tools/benchmark.py. The penalty ladder and the non-declaration rate are this repository's projections, no state has them: a study above DQR 3.0, a gap or no declaration pays the non-declaration rate. The VAT rates used here are for illustration purposes only.",
+    "date": "2026-12-01",
+    "checksum": "72fe0c8e652b77c71b51ebaa8a6d2d1272a5c5b3ccf52a726c5209391bfbf4b6"
+  },
+  "state_name": "France",
+  "strategy": "FMO: France's four VAT rates (CGI art. 278 to 281; 2026 rates) kept as IPI bins, plus two projected rates above the 20 % nominal, so that the worst products pay for the best",
+  "nominal_rate": 0.2,
+  "rates": [
+    0.021,
+    0.055,
+    0.1,
+    0.2,
+    0.25,
+    0.35
+  ],
+  "design_thresholds": [
+    50.0,
+    80.0,
+    100.0,
+    120.0,
+    150.0,
+    200.0
+  ],
+  "thresholds": {
+    "C14.14.30": [
+      44.5,
+      71.2,
+      89.0,
+      106.8,
+      133.6,
+      200.0
+    ],
+    "C27.20.23": [
+      45.7,
+      73.1,
+      91.4,
+      109.7,
+      137.2,
+      200.0
+    ],
+    "C32.12.11": [
+      46.0,
+      73.6,
+      91.9,
+      110.3,
+      137.9,
+      200.0
+    ]
+  },
+  "computed_by": "tools/benchmark.py",
+  "penalty_ladder": {
+    "very_good": 1.1,
+    "good": 1.2
+  },
+  "non_declaration_rate": 0.45
+}

@@ -1,0 +1,4 @@
+| Product | IPI | kWh delivered | Net (HT) | France (2.1 to 35 %) | Switzerland (2.6 to 20 %) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Long-Life Commuter Pack** | **84.49** | 700 | €451.22 | €496.34 (10 %) | €468.37 (3.8 %) |
+| **Budget Import Pack** | **137.38** | 400 | €451.22 | €609.15 (35 %) | €505.37 (12 %) |

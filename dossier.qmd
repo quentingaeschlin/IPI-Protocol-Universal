@@ -1,0 +1,61 @@
+---
+title: "The IPI Protocol"
+subtitle: "A universal measuring rod for environmental fiscality"
+format:
+  house-typst:
+    output-file: IPI-dossier.pdf
+    filters:
+      - tools/dossier-links.lua
+toc: true
+metadata-files:
+  - _build.yml
+house:
+  numbered: true
+  kicker: "IPI Protocol"
+  tagline: "A score from 0 to 200 against the products of the same kind, and a state's VAT ladder mapped onto it, revenue-neutral at each review of its thresholds."
+  footer: "The VAT rates used here are for illustration purposes only."
+  meta:
+    - label: "Author"
+      value: "Quentin Gaeschlin"
+    - label: "Version"
+      value: "{{< var version >}}"
+    - label: "Date"
+      value: "{{< meta built >}}"
+    - label: "Licence"
+      value: "CC BY 4.0"
+    - label: "Built from"
+      value: "{{< meta build >}}"
+---
+
+::: {.whitepaper}
+
+{{< include /whitepaper.qmd >}}
+
+:::
+
+::: {.annexes}
+
+{{< include /GLOSSARY.qmd >}}
+
+{{< include /annex/b-score.qmd >}}
+
+{{< include /annex/c-cohorts.qmd >}}
+
+
+{{< include /annex/d-vat.qmd >}}
+
+{{< include /annex/h-infrastructure.qmd >}}
+
+{{< include /annex/e-textile.qmd >}}
+
+{{< include /annex/f-battery.qmd >}}
+
+{{< include /annex/g-mining.qmd >}}
+
+{{< include /annex/i-limitations.qmd >}}
+
+{{< include /annex/j-sources.qmd >}}
+
+{{< include /annex/k-reproduce.qmd >}}
+
+:::

@@ -1,0 +1,36 @@
+# The e-bike battery case {#sec-ebike}
+
+This annex details two e-bike battery packs, a long-life commuter pack and a budget import pack, in their cohort of {{< var cohort_size >}}, a product category whose PEFCR has lapsed, and their prices under the states. It supports @sec-wp-cases.
+
+## The context {#sec-ebike-context}
+
+From 18 February 2027 every battery for light means of transport, such as an e-bike pack, carries a battery passport (Regulation (EU) 2023/1542, Art. 77(1)), as do electric-vehicle batteries and industrial batteries [above 2 kWh]{.cited}. It is the first Digital Product Passport in force. It carries a carbon footprint declaration, not the PEF profile the IPI needs, so the IPI cannot yet be read from it (@sec-dpp). The declaration itself is phased in by battery category under Article 7, each date tied to the Commission's act on how to calculate it, and for light-means-of-transport batteries it comes after electric-vehicle batteries: a passport in February 2027 does not mean a verified footprint for every e-bike pack on that day.
+
+The product category's PEFCR, "High Specific Energy Rechargeable Batteries for Mobile Applications" (v1.1, February 2020), was valid until 31 December 2021 and has not been renewed. The product category still scores, marked provisional.
+
+## The two packs {#sec-ebike-comparison}
+
+Both packs are drawn around the PEFCR's e-mobility representative product (Table 28, page 80), per kWh delivered over the pack's life. Their scores are in the results (@sec-ebike-fiscal-impact).
+
+* **Long-Life Commuter Pack:** {{< var longlife_drawn_at >}} times the representative product per kWh, {{< var longlife_kwh >}} kWh delivered, verified primary data.
+* **Budget Import Pack:** {{< var budget_drawn_at >}} times the representative product per kWh, {{< var budget_kwh >}} kWh delivered, industry-average data of {{< var budget_band >}} quality (DQR {{< var budget_dqr >}}), which France prices at ×{{< var fr_penalty_good >}}.
+
+**What the scores cover.** The PEFCR requires all sixteen impact categories in a PEF profile (Table 7), but its own benchmark reports thirteen under EF 2.0, and twelve of them carry over to EF 3.1. Both human toxicities, freshwater ecotoxicity and particulate matter are missing from the EU's figures, so the product category is scored on the twelve (`data/pefcr_categories.json`). The functional unit of {{< var battery_centre_units >}} kWh used for the synthetic cohort is a mock-up of an e-bike pack; the PEFCR's e-mobility product delivers [8,000 kWh]{.cited}. A small pack carries more casing, battery management electronics and connectors per kWh than a vehicle battery, so its footprint per kWh would not scale from the vehicle's. The cohort is centred on the e-mobility product only for illustration: what the case shows is the ratios within the cohort, not its absolute values.
+
+## Prices under each state {#sec-ebike-fiscal-impact}
+
+Product category C27.20.23, cohort of {{< var cohort_size >}}: these two packs and the {{< var synthetic_count >}} synthetic ones of `data/case_study_c27-20-23_synthetic.json`.
+
+{{< include /_generated/case_pack.qmd >}}
+
+Prices are in EUR in every column, Switzerland's included, so the states compare on one scale.
+
+**For the shopper.** Both packs cost {{< var pack_median >}} before VAT, the median of the cohort; today, both at France's {{< var fr_nominal >}}, they sell at {{< var pack_cmo_good >}}. Under France's IPI bins they sell at {{< var pack_fr_good >}} and {{< var pack_fr_bad >}}: the long-life pack is {{< var pack_fr_saving >}} cheaper, and would stay so up to a pre-VAT price {{< var pack_fr_break_even >}} above the other's (@sec-neutral-break-even). Per kWh delivered, the long-life pack is already the cheaper one before VAT ({{< var longlife_per_kwh_net >}} against {{< var budget_per_kwh_net >}}) and becomes clearly so after it ({{< var longlife_per_kwh_fr >}} against {{< var budget_per_kwh_fr >}}): the functional unit is where durability shows.
+
+**For the state.** France collects {{< var fr_C27_20_23_fmo >}} by IPI bin against {{< var fr_C27_20_23_cmo >}} at today's rates on the cohort ({{< var fr_C27_20_23_gap >}}); Switzerland is within {{< var ch_C27_20_23_gap >}}. When consumers move a tenth of the malus units to the bonus packs, France's receipts fall {{< var demand_fr_batteries_10_abs >}} until the thresholds are solved again (@sec-neutral-market-moves).
+
+![Where the {{< var cohort_size >}} packs of the cohort sit on each state's VAT ladder: impact multiple (log scale) against the VAT rate paid; colour is the IPI bin, size is turnover.](/figures/ladder_C27_20_23.svg){fig-alt="Five panels, one per state (France, Switzerland, fictive states A, B and C). In each, the state's VAT ladder rises as a step line from left to right, and every battery pack of the cohort is a dot on it: the cleaner products, to the left, pay the lower rates in blue; the products around the cohort's 100 pay the nominal rate in grey; the dirtier products, to the right, pay the higher rates in orange. In fictive state C the top step becomes a rising line."}
+
+![Where the receipts move, by IPI bin: receipts by IPI bin minus receipts at today's rates, for the packs in each bin; the bars of a panel sum to the state's gap to neutrality.](/figures/receipts_C27_20_23.svg){fig-alt="Five panels, one per state. In each, one bar per IPI bin of the battery pack cohort: the bins below the nominal rate lose receipts (blue bars below zero), the bins above it gain them (orange bars above zero), and the two sides cancel, so the gap to neutrality written on each panel is within a fraction of a percent."}
+
+The commands that produce these tables and charts are in @sec-reproduce.

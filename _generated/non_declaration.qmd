@@ -1,0 +1,7 @@
+| State | The worst declarer in the three cohorts pays | Not declared |
+| :--- | :--- | :--- |
+| France | 35 % | 45 % |
+| Switzerland | 20 % | 33 % |
+| Fictive state A | 25 % | 32 % |
+| Fictive state B | 50 % | 65 % |
+| Fictive state C | 40.7 % | 100 % |

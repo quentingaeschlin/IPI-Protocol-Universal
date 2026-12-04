@@ -1,26 +1,37 @@
 {
-  "protocol_version": "1.0.0-beta",
+  "protocol_version": "3.0.0",
+  "provenance": {
+    "title": "STRING, what the file holds",
+    "sources": [
+      "STRING, each a citation: document, version, article or table and page"
+    ],
+    "mockup": "STRING, what in the file is a mock-up, or null",
+    "date": "YYYY-MM-DD, written by tools/provenance.py: the day the content last changed",
+    "checksum": "STRING, written by tools/provenance.py: SHA-256 of the content without date and checksum"
+  },
   "metadata": {
     "scenario_name": "STRING",
     "industry_sector": "STRING",
     "country_context": "STRING",
-    "rp_benchmark": "FLOAT",
-    "date": "YYYY-MM-DD"
+    "cpa_code": "STRING (the CPA code shared by the file's products, for the reader; each product carries its own)"
   },
   "products": [
     {
       "name": "STRING",
-      "base_price_ht": "FLOAT",
-       "functional_unit": "FLOAT", 
-        "unit_type": "STRING",
-      "dqr_type": "primary | secondary | default",
+      "cpa_code": "STRING, a key of data/pefcr_categories.json (e.g. C14.14.30)",
+      "base_price_ht": "FLOAT, or \"cohort_median\": the median pre-VAT price of the category's synthetic cohort",
+      "functional_unit": "FLOAT, above 0",
+      "unit_type": "STRING, the category's unit_type",
+      "dqr": "the study's data quality rating, from 1.0 to 5.0 (PEF method, Annex I, 4.6.5)",
+      "sales": "INTEGER, units sold; illustrative, for the revenue simulation only (src/neutral.py)",
       "impacts": {
         "climate_change": "FLOAT",
         "water_use": "FLOAT",
         "resource_use_minerals_metals": "FLOAT",
         "land_use": "FLOAT",
         "acidification": "FLOAT",
-        "particulate_matter": "FLOAT"
+        "particulate_matter": "FLOAT",
+        "...": "every category in the category's required_categories (data/pefcr_categories.json), each at or above 0; a category left out is filled at the highest value its cohort declares for it, and the product pays the state's non-declaration rate; a declared 0 is a claim the verifier must back"
       }
     }
   ]

@@ -1,0 +1,4 @@
+| Product Origin | IPI Score | Service Unit | Net Price (HT) | France (2.1 to 35 %) | Switzerland (2.6 to 20 %) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Botswana (Solar)** | **72.60** | 1 carat | €5,572.44 | €5,878.92 (5.5 %) | €5,784.19 (3.8 %) |
+| **Global (Coal)** | **122.95** | 1 carat | €5,572.44 | €6,965.55 (25 %) | €6,241.13 (12 %) |

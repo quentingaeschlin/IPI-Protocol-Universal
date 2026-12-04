@@ -1,0 +1,148 @@
+# From score to VAT, with revenue neutrality {#sec-vat}
+
+This annex details how a state turns scores into VAT rates (@sec-wp-vat) and how it keeps its receipts where they are (@sec-wp-neutrality). Throughout, the rates above a state's nominal rate are projections, and the sales volumes are mock-ups made for the simulation.
+
+## IPI bins and the ladder {#sec-vat-bins}
+
+The score runs from {{< var scale_bottom >}} to {{< var scale_top >}}, with {{< var scale_mean >}} at the mean of the product's own cohort. A state divides that scale into IPI bins and maps each bin to a rung of its VAT ladder. The IPI is the measuring rod; the bins, the thresholds and the rates are the state's.
+
+At today's rates, each rate is tied to a kind of good (in France, the lists in CGI art. 278-0 bis, 278 bis, 279 and 281 quater), so every product of a kind pays one nominal rate: all T-shirts pay {{< var fr_nominal >}} in France and {{< var ch_nominal >}} in Switzerland. With rates by IPI bin, a product's rate follows its bin. A state keeps the rates it already has below the nominal for its best products, keeps the nominal in the middle, and adds one or two rates above it for the worst, so that the malus pays for the bonus. Two T-shirts can then sit at {{< var tee_fr_rate_good >}} and {{< var tee_fr_rate_bad >}} in the same shop.
+
+{{< include /_generated/states.qmd >}}
+
+Each state starts from a design shape of thresholds of its own choosing; the thresholds in force are that shape slid for revenue neutrality (@sec-neutral), one set per state and per product category.
+
+### The France example {#sec-core-bins-example}
+
+France keeps the four rates it has and adds two projected ones (`data/state_fr.json`). Its thresholds, solved for the T-shirt cohort:
+
+{{< include /_generated/bins_fr_tshirts.qmd >}}
+
+The four lower rates are France's real ones. The two above the nominal are projected, and applying any of the six by score is the proposal (@sec-vat-today-proposal).
+
+## What exists today, and what is the proposal {#sec-vat-today-proposal}
+
+* Applying a VAT rate by an environmental score, rather than by kind of good, is the proposal. In the EU it needs the VAT Directive to allow it, and that is what this Protocol argues for.
+* Rates above a state's nominal are not VAT anywhere today. In the EU a member state applies one standard rate, the same for goods and services (VAT Directive, Art. 96), of at least 15 % and with no ceiling (Art. 97); below it, at most two reduced rates of [at least 5 %]{.cited} on Annex III goods, plus one rate [below 5 %]{.cited} and one zero rate on at most seven Annex III points (Art. 98, as amended by Directive (EU) 2022/542), with older rates kept under the derogations of Art. 105a. A ladder of five to seven rates keyed to a score touches the rate structure, the Annex III logic and the derogation regime at once: a large change to the Directive, not a tweak. The Protocol's code shows the arithmetic, not a legal route.
+* Applying the IPI to a state's existing rates alone, with the nominal as the top bin, is not modelled: every product below the nominal gets a cut, nothing pays more, and receipts can only fall.
+* A rate [below 0 %]{.cited}, a subsidy paid at the till, exists nowhere today. The best rate a product can get is the state's lowest, or [0 %]{.cited} where a state has one.
+
+## Revenue neutrality {#sec-neutral}
+
+A state's receipts by IPI bin equal its receipts at today's rates when the products moved above the nominal pay for those moved below it. Neutrality is a property of the thresholds a state chooses, not of the IPI, and it needs bins above the nominal rate. On the same products and the same sales, with $S_i$ the units sold and $P_i$ the pre-VAT price of product $i$:
+
+$$\sum_i S_i \, P_i \, \mathit{VAT}_{\mathrm{nominal}} = \sum_i S_i \, P_i \, \mathit{VAT}_{\mathrm{bin}(\mathit{IPI}_i)}$$
+
+### Solving the thresholds {#sec-neutral-thresholds}
+
+Infinitely many sets of thresholds satisfy the equation, which is what makes the bins a state's instrument: it can set them for neutrality, for more income or for less, and anyone can check which by computing the receipts on the published thresholds. The Protocol's code picks one set in a fixed way. It multiplies every bound of the state's design shape but the last by one factor k, and searches k until receipts by IPI bin reach the target, {{< var neutral_target >}} times receipts at today's rates for neutrality. Receipts move in steps, one product at a time, so the result lands on the nearest step and the residual is reported. One set is solved per state and per product category, so each cohort is neutral and so is their union.
+
+No EU source publishes sales volumes per product. The volumes here are mock-ups, drawn independently of the IPI; a state tuning its bins brings its own. Fictive state B, a mock-up with {{< var b_bins >}} bins (`data/state_fictive_7bins.json`), solved for the same T-shirt cohort as France:
+
+{{< include /_generated/bins_b_tshirts.qmd >}}
+
+### Simulation: five states, three cohorts {#sec-neutral-simulation}
+
+For each state, the simulation gives every IPI bin's range, VAT rate, number of products, mean pre-VAT price, units sold and receipts, then the receipts at today's rates, by IPI bin, and the gap between them. The T-shirt cohort of {{< var cohort_size >}} products (the two of @sec-tee plus {{< var synthetic_count >}} synthetic ones around the EU's representative T-shirt):
+
+{{< include /_generated/shelf_fr_b_tshirts.qmd >}}
+
+**For the shopper.** Both shirts cost {{< var tee_median >}} before VAT, the median of the cohort. France moves them {{< var tee_fr_points >}} VAT points apart: today both sell at {{< var tee_cmo_good >}}; under the IPI, at {{< var tee_fr_good >}} and {{< var tee_fr_bad >}}, {{< var tee_fr_saving >}} apart. The step from {{< var tee_fr_rate_good >}} to {{< var tee_fr_rate_bad >}} is worth {{< var tee_fr_break_even >}} ({{< var tee_factor_bad >}} / {{< var tee_factor_good >}}, @sec-neutral-break-even): up to that higher pre-VAT cost, the cleaner shirt still wins at the till. Above it, the IPI shifts the margin, and the market share with it, without making the cleaner product the cheapest.
+
+**For the state.** The gap between receipts by IPI bin and receipts at today's rates, per state and cohort:
+
+{{< include /_generated/gaps.qmd >}}
+
+All {{< var pairs >}} pairs are within ±{{< var max_gap >}} of neutral. The residual is the step of one product in a cohort of {{< var cohort_size >}}, and it shrinks as cohorts grow. The factor k lands between {{< var k_min >}} and {{< var k_max >}} across the pairs. For France and the T-shirts, receipts are {{< var fr_C14_14_30_cmo >}} at today's rates and {{< var fr_C14_14_30_fmo >}} by IPI bin.
+
+![Where the receipts move, T-shirts, by IPI bin: receipts by IPI bin minus receipts at today's rates, for the T-shirts in each bin; the bars of a panel sum to the state's gap to neutrality.](/figures/receipts_C14_14_30.svg){fig-alt="Five panels, one per state. In each, one bar per IPI bin of the T-shirt cohort: the bins below the nominal rate lose receipts (blue bars below zero), the bins above it gain them (orange bars above zero), and the two sides cancel, so the gap to neutrality written on each panel is within a fraction of a percent."}
+
+![Where the receipts move, diamonds, by IPI bin: receipts by IPI bin minus receipts at today's rates, for the stones in each bin; the bars of a panel sum to the state's gap to neutrality.](/figures/receipts_C32_12_11.svg){fig-alt="Five panels, one per state. In each, one bar per IPI bin of the diamond cohort: the bins below the nominal rate lose receipts (blue bars below zero), the bins above it gain them (orange bars above zero), and the two sides cancel, so the gap to neutrality written on each panel is within a fraction of a percent."}
+
+![Where the receipts move, e-bike batteries, by IPI bin: receipts by IPI bin minus receipts at today's rates, for the packs in each bin; the bars of a panel sum to the state's gap to neutrality.](/figures/receipts_C27_20_23.svg){fig-alt="Five panels, one per state. In each, one bar per IPI bin of the battery pack cohort: the bins below the nominal rate lose receipts (blue bars below zero), the bins above it gain them (orange bars above zero), and the two sides cancel, so the gap to neutrality written on each panel is within a fraction of a percent."}
+
+### When the market moves {#sec-neutral-market-moves}
+
+The thresholds are solved at today's market, and the Protocol is meant to change it. Two responses are measured at the committed thresholds:
+
+* **Consumers switch.** Units move from the products in the malus bins to those in the bonus bins. Impacts do not change, so neither does the cohort mean (the mean of the products, not weighted by sales). Receipts fall:
+
+{{< include /_generated/demand.qmd >}}
+
+* **Producers improve.** The {{< var supply_improvers >}} best-selling T-shirts above {{< var scale_mean >}} cut their impact by {{< var supply_cut >}}. The cohort is scored again, its mean falls, and every score moves against it: the Linear-Global shirt drops from {{< var supply_linear_before >}} to {{< var supply_linear_after >}}, and the Circular-Local shirt, which did nothing, rises from {{< var supply_circular_before >}} to {{< var supply_circular_after >}}. The IPI rewards beating the product category, not reaching a fixed line. Receipts stay at {{< var supply_gap >}}, without touching the thresholds.
+
+A bonus-malus that works collects less as consumers respond, until its thresholds are solved again. A state should therefore republish its thresholds on a fixed cycle, as it republishes the cohort means, and may solve them for a margin above neutrality rather than for exact neutrality.
+
+## The break-even premium {#sec-neutral-break-even}
+
+Take two products of the same kind, on rates $r_{good}$ and $r_{bad}$. The cleaner one is cheaper at the till as long as its price before VAT is below the other's times $(1 + r_{bad}) / (1 + r_{good})$. The break-even premium, the highest pre-VAT cost premium the cleaner product can carry and still sell for less, is therefore
+
+$$p^* = \frac{1 + r_{bad}}{1 + r_{good}} - 1$$
+
+The same figure reads the other way at an equal shelf price: two products that sell for the same price, VAT included, leave the cleaner producer $p^*$ more per unit before VAT than its competitor, {{< var tee_fr_break_even >}} for the French T-shirts. A producer can take the edge as a lower price, as a larger margin, or as any mix of the two.
+
+It depends on the two rates only. No price enters it, and neither does the IPI score: the score decides on which rung each product stands, and the ladder decides what the step between two rungs is worth. The ladder is therefore what sets the strength of the rule, and each state sets its own. The tables below give $p^*$ for every pair of rungs on each state's ladder in this paper: read the row of the cleaner product's rate and the column of the other's. A dash marks a pair with no step up from the row's rate.
+
+France:
+
+{{< include /_generated/break_even_fr.qmd >}}
+
+Switzerland:
+
+{{< include /_generated/break_even_ch.qmd >}}
+
+Fictive state A:
+
+{{< include /_generated/break_even_a.qmd >}}
+
+Fictive state B:
+
+{{< include /_generated/break_even_b.qmd >}}
+
+Fictive state C, on its rungs below the open top (@sec-vat-open-top):
+
+{{< include /_generated/break_even_c.qmd >}}
+
+## The open top rung {#sec-vat-open-top}
+
+A ladder with a single top rate treats every product in its top bin alike. Under fictive state A's T-shirt bins, a product at five times its cohort's mean and one at twenty times both pay {{< var a_top_rate >}}, so the worst products gain nothing by improving from twenty times to five. The score is not the cause: it keeps every product's rank, and the impact multiple $r$, a product's impact divided by its cohort mean, is recovered exactly as $r$ = $S_{ipi}$ / ({{< var scale_top >}} - $S_{ipi}$). What flattens the top is the ladder.
+
+An open top rung keeps the ladder and lets its last rung rise with the impact. The top rate applies at the top bin's lower bound, and every doubling of $r$ above that bound adds a fixed number of VAT points, up to a ceiling the state sets in its state file. Fictive state C is state A with {{< var open_top_step >}} points per doubling and a {{< var open_top_ceiling >}} ceiling. At the T-shirts' committed thresholds:
+
+{{< include /_generated/open_top.qmd >}}
+
+The logarithm sits in the rate, not in the score, for three reasons: the score's meaning and its {{< var scale_bottom >}} to {{< var scale_top >}} range do not change; a logarithmic score feeding a ladder with a single top rate would flatten the top just the same; and the state keeps choosing its rates while the thresholds are solved, as for every ladder. The step and the ceiling are the state's political choice.
+
+**What it changes on these cohorts.** The synthetic cohorts have a long tail (@sec-cohorts-shape): {{< var a_top_products >}} compliant products reach state A's top bin, which starts at an IPI of {{< var a_top_from_low >}} to {{< var a_top_from_high >}} once solved, and the worst of them score {{< var worst_tshirts >}}, {{< var worst_batteries >}} and {{< var worst_diamonds >}}. Under state A they all pay {{< var a_top_rate >}}; under state C the worst compliant T-shirt pays {{< var c_top_rate_max >}}. Solved for neutrality, state C's bonus bins come out at least as wide as state A's on every cohort (T-shirt bounds {{< var c_bounds_tshirts >}} against {{< var a_bounds_tshirts >}}): what the top rung collects pays for more of the cleaner products. In the tail case, the Linear-Global T-shirt made {{< var tail_factor >}} times worse than today scores {{< var tail_ipi >}} and pays {{< var tail_paid_a >}} under state A, {{< var tail_paid_c >}} under state C; solved again, state C's bonus bins are wider still (bounds {{< var tail_bounds_c >}} against {{< var tail_bounds_a >}}). Because the {{< var scale_mean >}} is a trimmed mean, the extreme product moves no one else's score: the Circular-Local shirt stays at {{< var anchor_trimmed_after >}} (under a plain mean it would fall from {{< var anchor_plain_before >}} to {{< var anchor_plain_after >}}), and receipts at the old thresholds move by {{< var tail_gap_a >}} under state A and {{< var tail_gap_c >}} under state C.
+
+**Where VAT should stop.** Very high rates exist for some goods, such as the registration taxes several countries levy on cars, but they are excise or registration taxes on top of VAT, not VAT. VAT is collected in stages along the supply chain, and very high rates raise the reward for fraud and for buying across a border. The Protocol therefore recommends a ceiling around {{< var vat_ceiling >}} for the IPI's VAT rates; a state that wants more should add an excise-style IPI surcharge, outside VAT. A product that should not be sold at all is a matter for the Ecodesign for Sustainable Products Regulation, which lets the Commission set minimum performance requirements that keep the worst products off the market. The IPI prices along the range; it is not the ban.
+
+## The penalty ladder and the non-declaration rate {#sec-vat-penalty}
+
+A state's file holds two ladders. Its VAT ladder maps scores to rates, with one rung above it, the non-declaration rate, for every product that is not a compliant declaration: a study above DQR {{< var compliant_dqr >}}, a required impact category left out, or no declaration at all. Its penalty ladder maps the PEF's levels a compliant declaration can reach to factors. To find a compliant product's rung, the state multiplies its impact multiple by the factor of its level and reads its VAT ladder at the score of that adjusted multiple (@sec-penalty-calculation).
+
+{{< include /_generated/penalty_ladders.qmd >}}
+
+Excellent data costs nothing in every state, and no level may cost less than a better one ({{< var penalty_order >}}). The non-declaration rate must be above every rate a declarer pays; with an open top rung, it is the ceiling. The code refuses a state file that breaks either rule. The factors and the rates are this paper's projections.
+
+**Declaring always pays.** In the three cohorts, the worst declarer pays the ladder's top rate at most, and a product that is not declared pays more, in every state:
+
+{{< include /_generated/non_declaration.qmd >}}
+
+**Neutrality and the surplus.** The thresholds are solved on the compliant declarations, so neutrality holds for every producer that takes part (@sec-neutral). What the {{< var not_compliant_total >}} products that are not compliant pay comes on top, as a share of today's receipts:
+
+{{< include /_generated/surplus.qmd >}}
+
+The surplus is set by two assumptions of this paper: that about one product in nine does not declare, and the rates above. With an open top rung, fictive state C charges its ceiling, {{< var c_ndr >}}, which doubles the receipts of a cohort where few declare. The surplus falls to nothing as producers declare, so a state should not plan on it; during an introductory period it does not arise at all.
+
+**What it does not close.** A compliant study may use default datasets for the inputs a company buys, up to the PEF's limit. A producer buying from dirtier suppliers than average can then declare near the mean and be priced at the factor for its level. The PEF closes the route for the processes a company runs itself, where it requires company-specific data ([Annex I, 4.6.5.4, situation 1]{.cited}); for purchased inputs it stays open, until passports carry the share of a product's impact that rests on default datasets.
+
+## Equity {#sec-neutral-social-justice}
+
+Whether the IPI makes VAT more or less regressive depends on what households buy. Where local and simpler products have lower impacts, lower-income households may pay less VAT on them; where cleaner products sit mostly in richer households' budgets, the reduced rates go there. Neither has been measured: the effective VAT rate by household basket is an open question (@sec-limits-open). The whitepaper recommends keeping staples inside the IPI, with no exceptions (@sec-wp-objections).
+
+## Checking the declarations {#sec-neutral-anti-fraud}
+
+The proposal is to link the [Digital Product Passport (DPP)](https://data.europa.eu/en/news-events/news/eus-digital-product-passport-advancing-transparency-and-sustainability) to the national tax portal, so that tax authorities could verify a product's score at the point of sale, catch scores misdeclared to win a lower VAT rate, and let small firms file their returns automatically through [EBSI](https://ebsi.eu). Today the battery passport, the first in force, carries a carbon footprint declaration and no PEF profile. Who checks the declarations behind the scores, at what cost and at what scale, is not yet answered (@sec-limits-open).
+
+The commands that produce this annex's tables and charts are in @sec-reproduce.

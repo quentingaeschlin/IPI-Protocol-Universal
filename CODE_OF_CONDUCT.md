@@ -1,12 +1,15 @@
-# Code of Conduct: Project IPI
+# Code of Conduct
 
-## Our Pledge
-We are committed to making participation in the IPI Protocol a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity, level of experience, nationality, or religion.
+## Our pledge
 
-## Our Standards
-- **Focus on Science:** Arguments regarding the IPI methodology must be based on peer-reviewed environmental science (PEF/LCA).
-- **Global Respect:** We acknowledge that the IPI is universal. We respect the fiscal sovereignty of all nations, from the EU to Botswana.
-- **Transparency:** We do not tolerate "Greenwashing" or the manipulation of data to favor specific industries.
+Taking part in the IPI Protocol is free of harassment for everyone, regardless of age, body size, disability, ethnicity, gender identity, level of experience, nationality or religion.
+
+## Our standards
+
+- **Argue from sources.** A claim about the method rests on peer-reviewed life-cycle assessment or on official guidance, and a claim about the law on the text of the law.
+- **Respect each state's choices.** The IPI is meant for any jurisdiction. Its ladder, its thresholds and its institutions are that state's to set.
+- **Keep the data honest.** No figure is shaped to favour an industry, a producer or a state, and a mock-up is always named as one.
 
 ## Enforcement
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project leads.
+
+Abusive, harassing or otherwise unacceptable behaviour may be reported to the project lead through the repository's issue tracker or discussions.

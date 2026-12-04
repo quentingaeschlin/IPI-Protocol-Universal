@@ -1,0 +1,8 @@
+| PEF data quality level | DQR | In France |
+| :--- | :--- | :--- |
+| Excellent | up to 1.5 | factor 1 |
+| Very good | 1.5 to 2.0 | factor 1.1 |
+| Good | 2.0 to 3.0 | factor 1.2 |
+| Fair | 3.0 to 4.0 | not compliant: 45 % |
+| Poor | above 4.0 | not compliant: 45 % |
+| A required impact category left out | any | 45 % |

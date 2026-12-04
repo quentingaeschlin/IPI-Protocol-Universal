@@ -1,0 +1,7 @@
+| State | Rates the state has today | FMO ladder in this repository (nominal starred) | Design shape (IPI upper bounds) |
+| :--- | :--- | :--- | :--- |
+| France (`data/state_fr.json`) | 2.1 %, 5.5 %, 10 %, 20 % (CGI art. 278–281, 2026) | 2.1 / 5.5 / 10 / 20* / 25 / 35 % | 50 / 80 / 100 / 120 / 150 / 200 |
+| Switzerland (`data/state_ch.json`) | 2.6 %, 3.8 %, 8.1 % (MWSTG, since 1 January 2024) | 2.6 / 3.8 / 8.1* / 12 / 20 % | 60 / 100 / 125 / 160 / 200 |
+| Fictive state A (`data/state_fictive_5bins.json`) | none, a mock-up | 0 / 5 / 10* / 18 / 25 % | 60 / 100 / 130 / 165 / 200 |
+| Fictive state B (`data/state_fictive_7bins.json`) | none, a mock-up, stretched on purpose | 0 / 2 / 7 / 15 / 22* / 35 / 50 % | 30 / 55 / 80 / 100 / 125 / 160 / 200 |
+| Fictive state C (`data/state_fictive_open_top.json`) | none, a mock-up: state A with an open top tier | 0 / 5 / 10* / 18 / 25 %, then +10 points per doubling of the impact, up to 95 % (@sec-vat-open-top) | 60 / 100 / 130 / 165 / 200 |

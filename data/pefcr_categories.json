@@ -1,0 +1,191 @@
+{
+  "provenance": {
+    "title": "The product categories the IPI scores, one per CPA code",
+    "sources": [
+      "Apparel and Footwear PEFCR v3.1 (29 April 2025): T-shirt sub-category, Table 6 (page 23), Table 11 and Table 47 (page 178)",
+      "High Specific Energy Rechargeable Batteries for Mobile Applications PEFCR v1.1 (February 2020): Table 7 and Table 28 (page 80)",
+      "EF 3.1 reference package: impact categories, normalisation and weighting factors",
+      "Eurostat: the CPA classification and the CN-to-CPA correspondence"
+    ],
+    "mockup": "The diamonds row has no PEFCR: its synthetic_centre is the mean of the two hand-written products of the diamond case study. The price and sales draws of every synthetic_centre are illustrative, for the simulation only.",
+    "date": "2026-12-04",
+    "checksum": "fb16110a247a044ac5f1f752afa5faaff9ef9e8b99f285009f2e0332f94974e5"
+  },
+  "protocol_version": "3.0.0",
+  "about": "One row per CPA code the IPI scores. The CPA code is the key every PEFCR classifies by (PEFCR Guidance 6.3, minimum two digits). pefcr_status is approved, draft, expired or none; a product in a category whose PEFCR is not approved scores, marked provisional. cn_codes are the customs headings the Digital Product Passport carries (ESPR Annex III); the CN-to-CPA correspondence is Eurostat's. eu_representative_product says where the EU's representative-product figures are stored when a PEFCR publishes them: in synthetic_centre.per_unit, which then holds the PEFCR's characterised results per functional unit, cited in its source. They centre the synthetic cohort; they are never the IPI's 100, which stays the cohort mean. Where no PEFCR exists, eu_representative_product is null and the centre is hand-written. pefcr_profile names the impact categories the PEFCR requires in a PEF profile, with its section; required_categories are the categories a product must declare to be scored in the category (a category a product leaves out is filled at the highest value its cohort declares for it, and the product pays the state's non-declaration rate, so declaring less always costs); not_available lists those the PEFCR requires but the EU's published figures do not cover. The synthetic_centre object contains the impacts of one functional unit of a typical product in the category, its units, its price and sales draws, and its source.",
+  "categories": {
+    "C14.14.30": {
+      "name": "T-shirts, singlets and other vests, knitted or crocheted",
+      "pefcr": "Apparel and Footwear, version 3.1 (sub-category: T-shirts)",
+      "pefcr_status": "approved",
+      "pefcr_link": "https://www.carbonfact.com/hubfs/A&FW_PEFCR_v3.1.pdf",
+      "pefcr_approved": "2025-05-14",
+      "pefcr_valid_to": "2027-12-31",
+      "unit_type": "number_of_wears",
+      "cn_codes": [
+        "6109"
+      ],
+      "pefcr_profile": "all 16 EF impact categories (Apparel and Footwear PEFCR v3.1, section 3.5, Table 11: each PEF study shall calculate the PEF profile including all of them)",
+      "required_categories": [
+        "acidification",
+        "climate_change",
+        "ecotoxicity_freshwater",
+        "eutrophication_freshwater",
+        "eutrophication_marine",
+        "eutrophication_terrestrial",
+        "human_toxicity_cancer",
+        "human_toxicity_non_cancer",
+        "ionising_radiation",
+        "land_use",
+        "ozone_depletion",
+        "particulate_matter",
+        "photochemical_ozone_formation",
+        "resource_use_fossils",
+        "resource_use_minerals_metals",
+        "water_use"
+      ],
+      "eu_representative_product": "synthetic_centre.per_unit, per use",
+      "note": "The PEFCR defines the functional unit per sub-category as a number of uses; number_of_wears is this repository's name for it. PEFCR 3.1 does not allow the PEF single score in business-to-consumer communication; the IPI is a single score for fiscal use, which the PEFCR does not cover. 100 is the cohort mean.",
+      "synthetic_centre": {
+        "per_unit": {
+          "climate_change": 0.196,
+          "ozone_depletion": 2.86e-09,
+          "human_toxicity_cancer": 2.8e-10,
+          "human_toxicity_non_cancer": 3.09e-09,
+          "particulate_matter": 3.13e-08,
+          "ionising_radiation": 0.0141,
+          "photochemical_ozone_formation": 0.000718,
+          "acidification": 0.0014,
+          "eutrophication_terrestrial": 0.00414,
+          "eutrophication_freshwater": 4.64e-05,
+          "eutrophication_marine": 0.000668,
+          "ecotoxicity_freshwater": 2.27,
+          "land_use": 6.64,
+          "water_use": 0.711,
+          "resource_use_minerals_metals": 1.55e-06,
+          "resource_use_fossils": 2.57
+        },
+        "units": 45,
+        "price": {
+          "mean": 18.0,
+          "sd": 6.0,
+          "floor": 4.0
+        },
+        "sales": {
+          "mean": 50000,
+          "sd": 25000,
+          "floor": 2000
+        },
+        "source": "Apparel and Footwear PEFCR v3.1 (29 April 2025): Table 47, page 178, characterised results per use, total impacts; Table 6, page 23, 45 uses"
+      }
+    },
+    "C32.12.11": {
+      "name": "Precious or semi-precious stones, worked but not set",
+      "pefcr": null,
+      "pefcr_status": "none",
+      "pefcr_link": null,
+      "unit_type": "carat_of_polished_diamond",
+      "cn_codes": [
+        "7102.39"
+      ],
+      "pefcr_profile": null,
+      "required_categories": [
+        "acidification",
+        "climate_change",
+        "land_use",
+        "particulate_matter",
+        "resource_use_minerals_metals",
+        "water_use"
+      ],
+      "required_categories_note": "No PEFCR exists for this category, so no EU list of required impact categories. The six categories of the two hand-written products are required here (mock-up); the other ten are not available, and scores in this category are provisional.",
+      "eu_representative_product": null,
+      "note": "No PEFCR exists for diamonds. The Botswana case study scores against its own cohort, marked provisional. The unit_type is the case study's, not a PEFCR's.",
+      "synthetic_centre": {
+        "per_unit": {
+          "climate_change": 50.6,
+          "water_use": 11.35,
+          "resource_use_minerals_metals": 0.0003,
+          "land_use": 7.05,
+          "acidification": 4.45,
+          "particulate_matter": 2.85
+        },
+        "units": 1,
+        "price": {
+          "mean": 5500.0,
+          "sd": 1500.0,
+          "floor": 1500.0
+        },
+        "sales": {
+          "mean": 40,
+          "sd": 20,
+          "floor": 5
+        },
+        "source": "no PEFCR: the mean of the two hand-written products in data/case_study_botswana.json (mock-up)"
+      }
+    },
+    "C27.20.23": {
+      "name": "Nickel-cadmium, nickel metal hydride, lithium-ion, lithium polymer, nickel-iron and other electric accumulators",
+      "pefcr": "High Specific Energy Rechargeable Batteries for Mobile Applications, version 1.1 (February 2020; first published February 2018)",
+      "pefcr_status": "expired",
+      "pefcr_link": "https://ec.europa.eu/environment/eussd/smgp/pdf/PEFCR_Batteries.pdf",
+      "pefcr_approved": "2018-02-01",
+      "pefcr_valid_to": "2021-12-31",
+      "unit_type": "kwh_delivered",
+      "cn_codes": [
+        "8507.60"
+      ],
+      "pefcr_profile": "all 16 EF impact categories (batteries PEFCR v1.1, section 3, Table 7: each PEF study shall calculate the PEF profile including all of them)",
+      "required_categories": [
+        "acidification",
+        "climate_change",
+        "eutrophication_freshwater",
+        "eutrophication_marine",
+        "eutrophication_terrestrial",
+        "ionising_radiation",
+        "land_use",
+        "ozone_depletion",
+        "photochemical_ozone_formation",
+        "resource_use_fossils",
+        "resource_use_minerals_metals",
+        "water_use"
+      ],
+      "not_available": [
+        "ecotoxicity_freshwater",
+        "human_toxicity_cancer",
+        "human_toxicity_non_cancer",
+        "particulate_matter"
+      ],
+      "required_categories_note": "The PEFCR requires all 16, but its own benchmark (Table 28, page 80) reports 13 under EF 2.0: no toxicity category, and respiratory inorganics in kg PM2.5 eq, a unit EF 3.1 replaced. The twelve that carry over are required here; the four listed as not_available are missing from the EU figures, not from the products, and scores in this category are provisional.",
+      "eu_representative_product": "synthetic_centre.per_unit, per kWh delivered",
+      "synthetic_centre": {
+        "per_unit": {
+          "climate_change": 0.54,
+          "ozone_depletion": 2.45e-09,
+          "ionising_radiation": 0.131,
+          "photochemical_ozone_formation": 0.00107,
+          "acidification": 0.00093,
+          "eutrophication_terrestrial": 0.00411,
+          "eutrophication_freshwater": 1.72e-05,
+          "eutrophication_marine": 0.00041,
+          "land_use": 2.56,
+          "water_use": 0.101,
+          "resource_use_minerals_metals": 6.84e-06,
+          "resource_use_fossils": 9.0
+        },
+        "units": 600,
+        "price": {
+          "mean": 450.0,
+          "sd": 120.0,
+          "floor": 150.0
+        },
+        "sales": {
+          "mean": 3000,
+          "sd": 1500,
+          "floor": 200
+        },
+        "source": "PEFCR High Specific Energy Rechargeable Batteries v1.1: Table 28, page 80, e-mobility Li-ion representative product, life cycle excluding use plus use stage, per kWh delivered; twelve of its thirteen categories (EF 2.0; respiratory inorganics left out, toxicities not reported). 600 kWh is a mock-up for an LMT battery (0.6 kWh, 1,000 full cycles); the PEFCR's e-mobility product delivers 8,000 kWh."
+      },
+      "note": "The PEFCR lapsed on 31 December 2021 and was not renewed, so scores in this category are provisional. The battery passport (Regulation (EU) 2023/1542, Art. 77(1), from 18 February 2027) is the first Digital Product Passport in force; it carries a carbon footprint declaration, not the PEF profile the IPI needs."
+    }
+  }
+}
